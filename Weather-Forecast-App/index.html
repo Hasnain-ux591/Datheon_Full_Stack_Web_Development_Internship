@@ -1,0 +1,130 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101a35">
+    <title>WeatherNow | Live Weather Forecast</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="weather-day">
+
+    <div class="page-shell">
+        <header class="header">
+            <a class="brand" href="#">
+                <span class="brand-icon">☀</span>
+                <span>Weather<span class="brand-light">Now</span></span>
+            </a>
+            <span class="header-label">LIVE WEATHER & CLIMATE</span>
+        </header>
+
+        <main>
+            <section class="intro">
+                <p class="eyebrow">YOUR WEATHER, AT A GLANCE</p>
+                <h1>Weather Forecast</h1>
+                <p class="intro-text">Find real-time weather conditions for any city around the world.</p>
+            </section>
+
+            <form id="searchForm" class="search-form">
+                <span class="search-icon">⌕</span>
+                <input
+                    type="text"
+                    id="cityInput"
+                    placeholder="Search any city... e.g. Karachi"
+                    aria-label="Enter city name"
+                    autocomplete="off"
+                    required
+                >
+                <button type="submit" id="searchButton">Search</button>
+            </form>
+
+            <div id="errorMessage" class="message error-message" role="alert"></div>
+
+            <section id="weatherContent" class="weather-content" hidden>
+                <div class="current-card">
+                    <div class="current-top">
+                        <div>
+                            <p class="section-label">CURRENT WEATHER</p>
+                            <h2 id="cityName">--</h2>
+                            <p id="currentDate" class="muted">--</p>
+                        </div>
+                        <div id="weatherDescription" class="condition-pill">--</div>
+                    </div>
+
+                    <div class="current-main">
+                        <div class="temperature-area">
+                            <div class="temperature">
+                                <span id="temperature">--</span><span class="degree">°C</span>
+                            </div>
+                            <p id="feelsLike" class="muted">Feels like --°C</p>
+                            <p id="minMax" class="min-max">H: --° &nbsp; L: --°</p>
+                        </div>
+                        <div class="weather-visual">
+                            <img id="weatherIcon" src="" alt="Current weather icon">
+                        </div>
+                    </div>
+                </div>
+
+                <section class="details-section">
+                    <div class="section-title">
+                        <h2>Weather Details</h2>
+                        <p>Current atmospheric conditions</p>
+                    </div>
+
+                    <div class="details-grid">
+                        <article class="detail-card">
+                            <span class="detail-icon">💧</span>
+                            <p>Humidity</p>
+                            <h3 id="humidity">--%</h3>
+                        </article>
+                        <article class="detail-card">
+                            <span class="detail-icon">💨</span>
+                            <p>Wind Speed</p>
+                            <h3 id="windSpeed">-- m/s</h3>
+                        </article>
+                        <article class="detail-card">
+                            <span class="detail-icon">🌡️</span>
+                            <p>Pressure</p>
+                            <h3 id="pressure">-- hPa</h3>
+                        </article>
+                        <article class="detail-card">
+                            <span class="detail-icon">☁️</span>
+                            <p>Cloudiness</p>
+                            <h3 id="cloudiness">--%</h3>
+                        </article>
+                    </div>
+                </section>
+
+                <section class="forecast-section">
+                    <div class="section-title">
+                        <h2>5-Day Forecast</h2>
+                        <p>Upcoming weather conditions</p>
+                    </div>
+                    <div id="forecastList" class="forecast-grid"></div>
+                </section>
+            </section>
+
+            <section id="welcomeMessage" class="welcome-card">
+                <div class="welcome-icon">🌤️</div>
+                <h2>Discover the weather</h2>
+                <p>Search for a city to see its current weather and 5-day forecast.</p>
+            </section>
+
+            <div id="loading" class="loading-overlay" hidden>
+                <div class="spinner"></div>
+                <p>Getting weather information...</p>
+            </div>
+        </main>
+
+        <footer>
+            <p>WeatherNow · Live weather data powered by OpenWeatherMap</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
